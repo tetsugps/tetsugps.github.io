@@ -1,0 +1,281 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>江東区 子育て制度ナビ</title>
+<meta name="description" content="江東区の子育て制度を、子どもの年齢から使えるものだけ表示。児童手当・018サポート・ベビーシッター補助・一時保育など。公式ページの更新日つき。">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=M+PLUS+Rounded+1c:wght@700;800&family=Noto+Sans+JP:wght@400;600&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#ffffff,#0f1a2b);--ink:light-dark(#14202e,#eef3f8);--sub:light-dark(#4d5b6b,#aebccb);--sky:light-dark(#2a7de1,#1d5fb0);--skyink:#ffffff;--pink:light-dark(#e8336f,#ff6f9a);--card:light-dark(#f3f7fc,#172538);--line:light-dark(#d9e3ee,#2a3b52)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.6 "Noto Sans JP",system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3{font-family:"M PLUS Rounded 1c","Noto Sans JP",sans-serif;line-height:1.15;margin:0}
+a{color:inherit}
+.wrap{max-width:1120px;margin:0 auto;padding:0 18px}
+header{background:var(--sky);color:var(--skyink);padding:28px 0 34px}
+header .ward{font-weight:600;opacity:.9;margin:0 0 6px}
+header h1{font-size:clamp(30px,5.2vw,48px)}
+header p.lead{margin:10px 0 0;max-width:62ch;opacity:.95}
+.tool{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,7fr);gap:22px;margin-top:-18px}
+@media(max-width:860px){.tool{grid-template-columns:minmax(0,1fr)}}
+.panel{background:var(--bg);border:1px solid var(--line);border-radius:18px;padding:20px}
+.panel h2{font-size:20px;margin-bottom:12px}
+.kids{display:grid;gap:10px}
+.kid{display:flex;gap:10px;align-items:center}
+.kid label{flex:none;width:4.2em;font-weight:600}
+.kid select{flex:1 1 0;width:0}
+.careRow select{width:100%}
+select,button{font:inherit;font-size:16px}
+select{flex:1;min-height:44px;border-radius:12px;border:1px solid var(--line);background:var(--card);color:var(--ink);padding:0 10px}
+button{min-height:44px;border-radius:12px;border:0;cursor:pointer;padding:0 14px}
+.x{background:transparent;color:var(--sub);border:1px solid var(--line);flex:none;width:44px}
+.add{background:var(--card);color:var(--ink);border:1px dashed var(--line);width:100%;margin-top:10px}
+:focus-visible{outline:3px solid var(--pink);outline-offset:2px}
+.checks{display:grid;gap:4px;margin-top:16px}
+.checks label{display:flex;gap:10px;align-items:center;min-height:44px;cursor:pointer}
+.checks input{width:22px;height:22px;accent-color:var(--pink)}
+.sum{background:var(--pink);color:#fff;border-radius:18px;padding:20px 22px}
+.sum .k{font-weight:600;margin:0}
+.sum .v{font-family:"M PLUS Rounded 1c",sans-serif;font-weight:800;font-size:clamp(40px,7vw,60px);line-height:1.05;margin:4px 0}
+.sum .bars{display:grid;gap:6px;margin-top:12px}
+.bar{font-size:14px}
+.bar .row{display:flex;gap:10px;align-items:center}
+.bar .t{flex:1}
+.bar i{display:block;height:12px;border-radius:6px;background:#fff;opacity:.9}
+.sum small{display:block;margin-top:10px;opacity:.95;font-size:13px}
+.list{margin:28px 0 8px}
+.list h2{font-size:24px;margin-bottom:4px}
+.list .cnt{color:var(--sub);margin:0 0 14px}
+.cards{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,330px),1fr));gap:14px}
+.c{background:var(--card);border-radius:16px;padding:18px;display:flex;flex-direction:column;gap:8px}
+.c h3{font-size:19px}
+.tag{display:inline-block;font-size:13px;font-weight:600;padding:2px 10px;border-radius:99px;background:var(--sky);color:#fff;align-self:flex-start}
+.tag.s{background:transparent;color:var(--sky);border:1px solid var(--sky)}
+.c dl{margin:0;display:grid;grid-template-columns:4.5em minmax(0,1fr);gap:4px 10px;font-size:15px}
+.c dt{color:var(--sub)}
+.c dd{margin:0}
+.c .src{margin-top:auto;font-size:13px;color:var(--sub);display:flex;flex-wrap:wrap;gap:4px 12px}
+.c .src a{color:var(--sky);font-weight:600}
+.ad{border:2px dashed var(--line);border-radius:14px;color:var(--sub);text-align:center;font-size:13px;padding:22px 10px;margin:22px 0}
+.none{color:var(--sub)}
+.careRow{display:flex;gap:10px;align-items:center;margin:-2px 0 6px 5.2em}
+.careRow select{min-height:40px;font-size:15px}
+@media(max-width:520px){.careRow{margin-left:0}.kid label{width:3.6em}}
+.more{margin:10px 0 0}
+.more summary{cursor:pointer;min-height:44px;display:flex;align-items:center;font-weight:600;color:var(--sky)}
+.more ul{margin:6px 0 0;padding-left:1.2em;color:var(--sub)}
+.srcs{margin:28px 0}
+.srcs h2,.about h2{font-size:22px;margin-bottom:10px}
+.srcs table{width:100%;border-collapse:collapse;font-size:14px}
+.srcs th,.srcs td{text-align:left;padding:8px 6px;border-bottom:1px solid var(--line);vertical-align:top}
+.srcs a{color:var(--sky);font-weight:600}
+.srcs td:last-child,.srcs th:last-child{white-space:nowrap;width:1%}
+.about{margin:28px 0;display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,320px),1fr));gap:18px}
+.about section{background:var(--card);border-radius:16px;padding:18px}
+.about h3{font-size:17px;margin:0 0 6px}
+.about p{margin:0 0 8px;font-size:15px}
+.warn{border-left:4px solid var(--pink);padding:2px 0 2px 12px;margin:14px 0 0;font-size:14px;color:var(--sub)}
+footer{border-top:1px solid var(--line);margin-top:30px;padding:22px 0 40px;color:var(--sub);font-size:14px}
+footer p{max-width:75ch}
+@media(prefers-reduced-motion:no-preference){.c{transition:transform .15s}.c:hover{transform:translateY(-2px)}}
+</style>
+<link rel="canonical" href="https://tetsugps.github.io/kosodate-navi/">
+<meta property="og:type" content="website">
+<meta property="og:title" content="江東区 子育て制度ナビ（非公式）">
+<meta property="og:description" content="江東区の子育て制度を、子どもの年齢から使えるものだけ表示。児童手当・018サポート・一時保育など17制度、公式ページの更新日つき。">
+<meta property="og:url" content="https://tetsugps.github.io/kosodate-navi/">
+<meta name="twitter:card" content="summary">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='8' fill='%23f26b1d'/%3E%3C/svg%3E">
+</head>
+<body>
+<header><div class="wrap">
+<p class="ward">江東区 子育て制度ナビ（非公式。江東区や東京都のサイトではありません）</p>
+<h1>うちの子が使える制度だけ、まとめて見る</h1>
+<p class="lead">子どもの年齢と家庭の状況を選ぶと、江東区と東京都の子育て制度17件から使えるものだけが並びます。どれも公式ページへのリンクと、公式ページの更新日つきです。内容の確認日：<span class="chk"></span>。</p>
+</div></header>
+
+<main class="wrap">
+<section class="tool">
+ <div class="panel">
+  <h2>子どもと家庭のこと</h2>
+  <div class="kids" id="kids"></div>
+  <button class="add" id="add" type="button">子どもを追加</button>
+  <div class="checks">
+   <label><input type="checkbox" id="preg"> 妊娠中の人がいる</label>
+   <label><input type="checkbox" id="work"> 保護者が日中働いている（共働きなど）</label>
+   <label><input type="checkbox" id="single"> ひとり親などの家庭</label>
+   <label><input type="checkbox" id="low"> 所得が低め（住民税非課税など）</label>
+  </div>
+  <p class="warn">入力した内容はこの端末の中だけで使い、どこにも送りません。</p>
+ </div>
+ <div class="sum" aria-live="polite">
+  <p class="k">1年間にもらえるお金の目安</p>
+  <p class="v" id="total">0円</p>
+  <div class="bars" id="bars"></div>
+  <small>現金で受け取る手当の合計です。預かりの補助、医療費の助成、所得で額が変わる児童扶養手当は含みません。正確な額は公式ページで確かめてください。</small>
+ </div>
+</section>
+
+
+<section class="list">
+ <h2>使えそうな制度</h2>
+ <p class="cnt" id="cnt"></p>
+ <div class="cards" id="cards"></div>
+ <details class="more"><summary id="otherSum">ほかの制度</summary><ul id="others"></ul></details>
+</section>
+
+
+<section class="srcs">
+ <h2>出典（公式ページ）</h2>
+ <div class="scroll"><table><thead><tr><th>制度</th><th>公式の更新日</th></tr></thead><tbody id="srcRows"></tbody></table></div>
+</section>
+
+<section class="about">
+ <section><h3>このページについて</h3>
+  <p>江東区や東京都の公式ページではありません。内容は各公式ページを <span class="chk"></span> に確認して、わかりやすい言葉にまとめたものです。</p>
+  <p>制度は変わることがあります。申請の前に、必ずリンク先の公式ページで最新の条件を確かめてください。このページの内容によって生じた損害について、運営者は責任を負いません。</p>
+  <p>公式ページの更新日は毎週自動で確かめ、変わったものは読み直して直します。</p>
+ </section>
+ <section><h3>プライバシー</h3>
+  <p>入力した子どもの年齢や家庭の状況は、この端末のブラウザの中だけに保存され、送信されません。</p>
+  <p>このサイトは広告を載せていません。アクセス解析も使っていません。ページは GitHub Pages で公開していて、文字の表示に Google Fonts を使っています。</p>
+ </section>
+ <section><h3>運営者・お問い合わせ</h3>
+  <p>運営者：子育て制度ナビ運営</p>
+  <p>誤りに気づいたら：<a href="https://github.com/tetsugps/tetsugps.github.io/issues" target="_blank" rel="noopener">GitHub の Issues</a>（GitHub のアカウントが必要です）</p>
+ </section>
+</section>
+</main>
+
+<footer><div class="wrap">
+<p>江東区 子育て制度ナビ（非公式）。公式ページの確認日 <span class="chk"></span>。</p>
+</div></footer>
+
+<script id="data" type="application/json">{"ward":"江東区","checked":"2026-12-25","items":[{"id":"jidou-teate","name":"児童手当","kind":"money","who":"高校生年代まで（18歳になった後の最初の3月31日まで）の子を育てている人","what":"1人あたり月額 3歳未満15,000円、3歳〜高校生年代10,000円、第3子以降30,000円","when":"偶数月の12日前後に、前月までの分を振り込み","how":"区役所3階14番窓口、豊洲特別出張所、郵送、マイナポータルの電子申請","contact":"こども家庭支援課 給付係 03-3647-4754","note":"第3子の数え方には、22歳の年度末までの上の子も入る（確認書の提出が必要）。原則、出生や転入の翌月分から支給","url":"https://www.city.koto.lg.jp/281011/2024jidou.html","updated":"2026-07-28","rule":"u18"},{"id":"018","name":"018サポート（東京都）","kind":"money","who":"0歳〜18歳になった後の最初の3月31日までの都内在住の子","what":"1人あたり月額5,000円（年6万円まで）。所得制限なし","when":"8月・12月・4月の年3回","how":"マイナンバーカードでの申請、専用サイトのマイページ、郵送","contact":"018サポート コールセンター 0120-056-018","note":"都の事業","url":"https://www.fukushi.metro.tokyo.lg.jp/kodomo/kosodate/018/index.html","updated":"2026-12-15","rule":"u18"},{"id":"iryou","name":"子ども医療費助成","kind":"service","who":"健康保険に入っている高校3年生等までの子","what":"保険診療の自己負担分を助成。医療証を出せば窓口での支払いなし。所得制限なし","when":"医療証が使えない受診は、申請すると後日口座に振り込み","how":"区役所3階14番窓口、豊洲特別出張所、郵送、マイナポータル","contact":"こども家庭支援課 給付係 03-3647-4754","note":"","url":"https://www.city.koto.lg.jp/281011/kodomo/kosodate/teate/5844.html","updated":"2026-09-11","rule":"u18"},{"id":"ikusei","name":"児童育成手当（育成手当）","kind":"money","who":"離婚・死別などで、ひとり親などの家庭で18歳年度末までの子を育てている人","what":"子1人につき月額13,500円","when":"6月・10月・2月の12日ごろに4か月分ずつ","how":"本人が区役所3階の給付係で申請（事前の相談がおすすめ）","contact":"こども家庭支援課 給付係 03-3647-4754","note":"所得制限あり（扶養0人で本人375万8千円）。豊洲や出張所では受け付けない","url":"https://www.city.koto.lg.jp/281011/kodomo/kosodate/teate/6029.html","updated":"2026-11-18","rule":"single_u18"},{"id":"babysitter","name":"ベビーシッター利用支援（一時預かり利用支援）","kind":"service","who":"江東区に住む未就学児の保護者（障害のある子は小6まで）","what":"都の認定事業者のシッター代を1時間あたり 7〜22時は2,500円、22〜翌7時は3,500円まで補助。子1人あたり年144時間（多胎・障害・ひとり親は288時間）","when":"利用した翌月の最終営業日までに申請、承認後に口座へ","how":"事業者と直接契約して支払い、証明書と領収書をそろえてオンラインか郵送で申請（メール・FAX不可）","contact":"江東区ベビーシッター申請受付事務局 0120-996-258（平日9〜17時）","note":"事前の承認は不要。請求書だけでは申請できない","url":"https://www.city.koto.lg.jp/281012/kosodatesetaiouen/documents/babysitter.html","updated":"2026-11-17","rule":"pre"},{"id":"hiteikei","name":"子育てサポート一時保育（非定型一時保育）","kind":"service","who":"保育施設を使っていない、生後6か月以上の未就学児（幼稚園児は園の休日のみ）","what":"区内18園で預かり。0歳 4時間2,000円・8時間4,000円、1歳以上 4時間1,500円・8時間3,000円（食事代込み）","when":"各園の開所時間のうち4時間か8時間","how":"実施園に直接問い合わせ。事前登録が必要な園もある","contact":"保育支援課 保育サービス係 03-3647-4934","note":"一部の園は0歳の受け入れを休止中","url":"https://www.city.koto.lg.jp/280307/kodomo/kosodate/service/ichijihoiku/5924.html","updated":"2026-11-17","rule":"pre6m_home"},{"id":"refresh","name":"リフレッシュひととき保育","kind":"service","who":"保育園・幼稚園に入っていない、生後6か月〜就学前の子","what":"子ども家庭支援センターで1時間500円（2人目以降は半額）。1日3時間・月6日まで","when":"平日 9〜12時、13〜17時","how":"センターで利用者登録（母子手帳と子どもを連れて来所）のあと、電話・来所・ネットで予約","contact":"養育支援課 管理運営係","note":"1か月先の枠は抽選、1か月以内の空きは先着","url":"https://www.city.koto.lg.jp/282011/kodomo/kosodate/service/ichijihoiku/25665.html","updated":"2026-11-27","rule":"pre6m_home"},{"id":"genmen","name":"一時預かりの利用料の減免","kind":"service","who":"保育施設を使っていない子がいる、生活保護・住民税非課税・所得割の合計77,101円未満の世帯","what":"児童館一時保育は無料。子育てサポート一時保育やリフレッシュひととき保育の自己負担が下がる","when":"使う前に「減免パスポート」を受け取り、施設に見せる","how":"オンラインか郵送でパスポートを申請（約1週間で届く）","contact":"保育政策課 施設管理係 03-3647-9094","note":"払った後からの減免はできない","url":"https://www.city.koto.lg.jp/282000/itiziazukari/riyousyahutankeigen.html","updated":"2026-07-27","rule":"pre_home_low"},{"id":"famisapo","name":"ファミリー・サポート","kind":"service","who":"生後57日〜小学3年生の子がいる人","what":"地域の協力会員が送り迎えや預かりを手伝う。1時間800円か1,000円（時間・曜日による）、きょうだいは2人目から半額","when":"生後4か月未満は原則3時間以内","how":"社会福祉協議会で会員登録（説明会は月2回ほど、要予約）","contact":"江東区社会福祉協議会 ファミリー・サポート・センター 03-5683-1573","note":"","url":"https://www.city.koto.lg.jp/281012/kodomo/kosodate/service/5886.html","updated":"2026-10-02","rule":"to_sho3"},{"id":"fuyou","name":"児童扶養手当","kind":"money","who":"離婚・死別などで、ひとり親などの家庭で18歳年度末までの子を育てている人","what":"1人目 月額48,050円（全部支給）か11,340〜48,040円（一部支給）。2人目からは1人につき月額11,350円か5,680〜11,340円を加算","when":"奇数月の12日ごろに2か月分ずつ","how":"本人が区役所3階14番の給付係で申請。受理された月の翌月分から","contact":"こども家庭支援課 給付係 03-3647-4754","note":"所得制限あり（扶養0人で全部支給は本人所得69万円まで、一部支給は208万円まで）。豊洲や出張所では受け付けない","url":"https://www.city.koto.lg.jp/281011/kodomo/kosodate/teate/6028.html","updated":"2026-04-01","rule":"single_u18"},{"id":"maruoya","name":"ひとり親家庭等医療費助成（マル親）","kind":"service","who":"ひとり親などの家庭で18歳年度末までの子を育てている父・母と、その子","what":"保険診療の自己負担のうち一部を除いた額を助成。住民税課税世帯は1割負担（外来は月18,000円まで）、非課税世帯は負担なし","when":"医療証が届いたら受診時に提示","how":"本人が区役所3階14番の給付係で申請","contact":"こども家庭支援課 給付係 03-3647-4754","note":"所得制限あり（扶養0人で本人208万円）。ほかの医療証（マル子など）を持っている人は対象外","url":"https://www.city.koto.lg.jp/281011/kodomo/kosodate/teate/6030.html","updated":"2026-04-01","rule":"single_u18"},{"id":"ouen","name":"出産・子育て応援給付金（妊婦のための支援給付）","kind":"money","who":"江東区に住む妊婦と、出産した人","what":"妊娠時に妊婦1人あたり5万円、出産後に子1人につき5万円。現金かギフトカードを選ぶ","when":"申請からおよそ2か月で支給","how":"妊娠時はゆりかご面接、出産後は新生児・産婦訪問で渡される案内から申請","contact":"江東区出産・子育て応援給付金コールセンター 0120-501-627","note":"申請の期限は、妊娠時は心拍確認の受診日から2年、出産後は出産予定日の8週間前から2年","url":"https://www.city.koto.lg.jp/260501/kodomo/ninshinshussan/ninshin/97552.html","updated":"2026-12-07","rule":"preg_or_baby"},{"id":"daiissi","name":"認可保育園などの第1子保育料の無償化","kind":"service","who":"認可保育園、認定こども園（2号・3号）、小規模保育などに通う第1子","what":"月額保育料が無料（延長保育料や行事代などの実費は対象外）。年齢や課税状況は問わない","when":"令和7年9月から","how":"申請は不要。区が対象者を確認して通知を送る","contact":"保育支援課 保育サービス係 03-3647-9809","note":"","url":"https://www.city.koto.lg.jp/280308/daiissimusyouka.html","updated":"2025-09-02","rule":"ninka"},{"id":"sango","name":"日帰り型産後ケア","kind":"service","who":"産後4か月未満のお母さんと赤ちゃん","what":"助産所などで体のチェック、授乳指導、育児相談、休息、昼食。母子1組3,500円から、2回まで","when":"利用を希望する施設のサイトで予約","how":"妊娠届のときのゆりかご面接で申し込み（承認番号が出る）。番号がない人は来所か電話で","contact":"保健予防課 保健係 03-3647-5906","note":"住民税非課税・生活保護の世帯は減免・免除あり","url":"https://www.city.koto.lg.jp/260501/kodomo/ninshinshussan/kenko/99712.html","updated":"2026-12-04","rule":"u4m"},{"id":"short","name":"こどもショートステイ","kind":"service","who":"施設型は2歳〜小6、協力家庭の自宅で預かる在宅型は1歳〜中3","what":"保護者の入院や出張、育児疲れなどのときに泊まりで預かる。1泊2日6,000円、以降1日3,000円、6泊7日まで","when":"利用希望日の3か月前から3日前まで（土日祝を除く）に申し込み","how":"南砂子ども家庭支援センターに電話で空きを確認し、面談のあと申込書を出す","contact":"南砂子ども家庭支援センター 03-5617-7772","note":"住民税非課税世帯は半額、生活保護世帯などは免除","url":"https://www.city.koto.lg.jp/282011/kodomo/kosodate/service/46175.html","updated":"2026-10-24","rule":"short"},{"id":"kids-b","name":"江東きっずクラブ（B登録・学童）","kind":"service","who":"保護者が働いているなどで日中家にいない、小学1〜3年生（障害などのある子は小6まで）","what":"放課後の遊びと生活の場。利用料 月5,000円（延長は6,000円）、おやつ代 月1,500円","when":"4月からの利用は12月上旬に集中募集。それ以外はクラブで随時受付","how":"各クラブの事務室に申し込み。定員があり待つこともある","contact":"地域教育課 放課後支援係 03-3647-9308","note":"住民税非課税世帯などは利用料が免除。兄弟姉妹の減額あり。減免は毎年度の申請が必要","url":"https://www.city.koto.lg.jp/583211/kodomo/hokago/gakudo/52316.html","updated":"2024-06-07","rule":"gakudo"},{"id":"shugaku","name":"就学援助","kind":"money","who":"国公立の小・中学校などに通う子の保護者で、生活保護か、それに近い程度に家計が苦しい世帯","what":"学用品・通学用品費、修学旅行費、入学準備費などを援助","when":"区立校は毎年4月に学校で配る申請書を出す。年度の途中でも申請できる","how":"区立校は学校へ、他の区市町村の公立校は教育委員会へ","contact":"学務課 学事係 03-3647-9174","note":"所得の目安は令和8年度で、3人家族（子12歳）なら約375万円など。世帯の人数と年齢で変わる","url":"https://www.city.koto.lg.jp/581101/kodomo/gakko/enjo/shugaku/6154.html","updated":"2026-10-22","rule":"school_low"}]}</script>
+<script>// Eligibility and money logic for the navi. Plain script: runs in the page (window.NAVI) and in Node tests.
+(function (root) {
+  // Age choices. a: age in years (approx.), m: months for babies, pre: preschool, school: 'sho'|'chu'|null
+  var AGES = [
+    { l: '0歳（生後4か月未満）', a: 0, m: 2, pre: true },
+    { l: '0歳（生後4〜5か月）', a: 0, m: 4, pre: true },
+    { l: '0歳（生後6か月以上）', a: 0, m: 8, pre: true },
+    { l: '1歳', a: 1, pre: true }, { l: '2歳', a: 2, pre: true }, { l: '3歳', a: 3, pre: true },
+    { l: '4歳', a: 4, pre: true }, { l: '5歳', a: 5, pre: true }, { l: '年長（6歳）', a: 6, pre: true },
+    { l: '小学1年', a: 7, g: 1, school: 'sho' }, { l: '小学2年', a: 8, g: 2, school: 'sho' }, { l: '小学3年', a: 9, g: 3, school: 'sho' },
+    { l: '小学4年', a: 10, g: 4, school: 'sho' }, { l: '小学5年', a: 11, g: 5, school: 'sho' }, { l: '小学6年', a: 12, g: 6, school: 'sho' },
+    { l: '中学生', a: 14, school: 'chu' }, { l: '高校生年代', a: 17 },
+    { l: '大学生年代（19〜22歳）', a: 20, over18: true }
+  ];
+  // Where a preschool child spends the day
+  var CARE = [
+    { v: 'home', l: '家で見ている' },
+    { v: 'ninka', l: '認可保育園・こども園など' },
+    { v: 'yochien', l: '幼稚園' }
+  ];
+
+  function months(k) { return k.m != null ? k.m : k.a * 12 + 6; }
+
+  // kid = { age: index into AGES, care: 'home'|'ninka'|'yochien' }
+  // fam = { single, low, work, preg }
+  var RULES = {
+    u18: function (k) { return !k.over18; },
+    single_u18: function (k, f) { return f.single && !k.over18; },
+    pre: function (k) { return !!k.pre; },
+    pre6m_home: function (k, f, c) { return !!k.pre && months(k) >= 6 && c === 'home'; },
+    pre_home_low: function (k, f, c) { return !!k.pre && c === 'home' && f.low; },
+    to_sho3: function (k) { return !!k.pre || (k.school === 'sho' && k.g <= 3); },
+    preg_or_baby: function (k, f) { return f.preg || (k.a === 0 && k.pre); },
+    ninka: function (k, f, c) { return !!k.pre && c === 'ninka'; },
+    u4m: function (k) { return k.a === 0 && months(k) < 4; },
+    short: function (k) { return (k.a >= 1 && !!k.pre) || k.school === 'sho' || k.school === 'chu'; },
+    gakudo: function (k, f) { return f.work && k.school === 'sho' && k.g <= 3; },
+    school_low: function (k, f) { return f.low && (k.school === 'sho' || k.school === 'chu'); }
+  };
+
+  function eligible(items, kids, fam) {
+    var ks = kids.map(function (x) { return AGES[x.age]; });
+    return items.filter(function (it) {
+      var r = RULES[it.rule];
+      if (!r) throw new Error('unknown rule ' + it.rule);
+      if (it.rule === 'preg_or_baby' && fam.preg) return true;
+      return ks.some(function (k, i) { return r(k, fam, kids[i].care || 'home'); });
+    });
+  }
+
+  // 児童手当: children counted from the oldest, including 19〜22歳 (算定児童). 3rd and later: 30,000.
+  function jidouMonthly(kids) {
+    var ks = kids.map(function (x) { return AGES[x.age]; }).sort(function (a, b) { return b.a - a.a || months(b) - months(a); });
+    var sum = 0;
+    ks.forEach(function (k, i) {
+      if (k.over18) return; // counted, not paid
+      sum += i >= 2 ? 30000 : (k.a < 3 ? 15000 : 10000);
+    });
+    return sum;
+  }
+
+  function money(kids, fam) {
+    var ks = kids.map(function (x) { return AGES[x.age]; });
+    var u18 = ks.filter(function (k) { return !k.over18; }).length;
+    var rows = [
+      { n: '児童手当', v: jidouMonthly(kids) * 12 },
+      { n: '018サポート', v: u18 * 5000 * 12 }
+    ];
+    if (fam.single) rows.push({ n: '児童育成手当', v: u18 * 13500 * 12 });
+    var ouen = (fam.preg ? 50000 : 0) + ks.filter(function (k) { return k.a === 0 && k.pre; }).length * 50000;
+    if (ouen) rows.push({ n: '出産・子育て応援給付金（1回だけ）', v: ouen });
+    return rows;
+  }
+
+  var api = { AGES: AGES, CARE: CARE, RULES: RULES, eligible: eligible, jidouMonthly: jidouMonthly, money: money };
+  if (typeof module !== 'undefined' && module.exports) module.exports = api; else root.NAVI = api;
+})(this);
+</script>
+<script>
+{
+const D=JSON.parse(document.getElementById('data').textContent);
+const N=window.NAVI,AGES=N.AGES,CARE=N.CARE;
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const yen=n=>n.toLocaleString('ja-JP')+'円';
+const fmtD=s=>{const[y,m,d]=s.split('-').map(Number);return `${y}年${m}月${d}日`};
+const $=id=>document.getElementById(id);
+const FLAGS=['preg','work','single','low'];
+const DEF={kids:[{age:4,care:'ninka'}],preg:false,work:true,single:false,low:false};
+const norm=s=>{if(!s||!Array.isArray(s.kids)||!s.kids.length)return null;const kids=s.kids.map(k=>typeof k==='number'?{age:k,care:'home'}:k).filter(k=>AGES[k.age]);if(!kids.length)return null;const o={kids};for(const f of FLAGS)o[f]=!!s[f];return o};
+let st=DEF;
+try{st=norm(JSON.parse(localStorage.getItem('kosodate-navi2')||'null'))||DEF}catch(e){}
+const h=window.claude?.hot;
+function save(){try{localStorage.setItem('kosodate-navi2',JSON.stringify(st))}catch(e){}h?.snapshot(()=>st)}
+function drawKids(){
+ $('kids').innerHTML=st.kids.map((k,i)=>{const a=AGES[k.age];return `<div><div class="kid"><label for="k${i}">${i+1}人目</label><select id="k${i}" data-i="${i}">${AGES.map((x,j)=>`<option value="${j}"${j==k.age?' selected':''}>${esc(x.l)}</option>`).join('')}</select>${st.kids.length>1?`<button class="x" type="button" data-x="${i}" aria-label="${i+1}人目を消す">×</button>`:''}</div>${a.pre?`<div class="careRow"><select id="c${i}" data-c="${i}" aria-label="${i+1}人目の昼間の過ごし方">${CARE.map(c=>`<option value="${c.v}"${c.v==k.care?' selected':''}>${esc(c.l)}</option>`).join('')}</select></div>`:''}</div>`}).join('');
+ $('add').hidden=st.kids.length>=6;
+}
+function draw(){
+ const rows=N.money(st.kids,st),t=rows.reduce((s,x)=>s+x.v,0),mx=Math.max(...rows.map(x=>x.v),1);
+ $('total').textContent=yen(t);
+ $('bars').innerHTML=rows.map(r=>`<div class="bar"><span>${esc(r.n)}</span><div class="row"><span class="t"><i style="width:${Math.max(3,r.v/mx*100)}%"></i></span><b>${yen(r.v)}</b></div></div>`).join('');
+ const ok=N.eligible(D.items,st.kids,st),okIds=new Set(ok.map(i=>i.id));
+ const sorted=[...ok].sort((a,b)=>(a.kind=='money'?0:1)-(b.kind=='money'?0:1));
+ $('cnt').textContent=`${D.items.length}件のうち ${ok.length}件が当てはまりそうです`;
+ $('cards').innerHTML=sorted.length?sorted.map(it=>`<article class="c"><span class="tag${it.kind=='money'?'':' s'}">${it.kind=='money'?'お金がもらえる':'使えるサービス'}</span><h3>${esc(it.name)}</h3><dl><dt>対象</dt><dd>${esc(it.who)}</dd><dt>内容</dt><dd>${esc(it.what)}</dd><dt>時期</dt><dd>${esc(it.when)}</dd><dt>申請</dt><dd>${esc(it.how)}</dd><dt>問合せ</dt><dd>${esc(it.contact)}</dd>${it.note?`<dt>注意</dt><dd>${esc(it.note)}</dd>`:''}</dl><div class="src"><a href="${esc(it.url)}" target="_blank" rel="noopener">公式ページ</a><span>公式の更新日 ${fmtD(it.updated)}</span></div></article>`).join(''):'<p class="none">当てはまる制度は見つかりませんでした。</p>';
+ const rest=D.items.filter(i=>!okIds.has(i.id));
+ $('otherSum').textContent=`ほかの制度（${rest.length}件、今の条件では当てはまらない）`;
+ $('others').innerHTML=rest.map(i=>`<li><a href="${esc(i.url)}" target="_blank" rel="noopener">${esc(i.name)}</a>：${esc(i.who)}</li>`).join('');
+ for(const f of FLAGS)$(f).checked=st[f];
+}
+function all(){drawKids();draw();save()}
+$('kids').addEventListener('change',e=>{const d=e.target.dataset;if(d.i!=null){const k=st.kids[+d.i];k.age=+e.target.value;if(!AGES[k.age].pre)k.care='home';all()}else if(d.c!=null){st.kids[+d.c].care=e.target.value;draw();save()}});
+$('kids').addEventListener('click',e=>{const x=e.target.dataset.x;if(x!=null){st.kids.splice(+x,1);all()}});
+$('add').addEventListener('click',()=>{st.kids.push({age:0,care:'home'});all()});
+for(const f of FLAGS)$(f).addEventListener('change',e=>{st[f]=e.target.checked;draw();save()});
+for(const el of document.querySelectorAll('.chk'))el.textContent=fmtD(D.checked);
+$('srcRows').innerHTML=D.items.map(i=>`<tr><td><a href="${esc(i.url)}" target="_blank" rel="noopener">${esc(i.name)}</a></td><td>${i.updated.replace(/-0?/g,'/')}</td></tr>`).join('');
+addEventListener('claude:export',e=>e.detail.setRows('#cards',D.items.map(it=>({制度:it.name,対象:it.who,内容:it.what,公式ページ:it.url,公式の更新日:it.updated}))));
+const start=d=>{st=norm(d)||st;all()};
+h?.ready?h.ready(start):start(null);
+}
+</script>
+</body>
+</html>

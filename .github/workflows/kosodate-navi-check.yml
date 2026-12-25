@@ -1,0 +1,29 @@
+name: 子育て制度ナビ 公式ページの更新チェック
+on:
+  schedule:
+    - cron: '0 0 * * 1'   # 毎週月曜 9:00 JST
+  workflow_dispatch:
+permissions:
+  contents: read
+  issues: write
+jobs:
+  check:
+    runs-on: ubuntu-latest
+    defaults:
+      run:
+        working-directory: kosodate-navi
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with: { node-version: 20 }
+      - name: チェック
+        id: run
+        run: |
+          set +e
+          node scripts/check-updates.mjs > report.md
+          echo "code=$?" >> "$GITHUB_OUTPUT"
+          cat report.md >> "$GITHUB_STEP_SUMMARY"
+      - name: 変更があれば Issue を立てる
+        if: steps.run.outputs.code == '2'
+        env: { GH_TOKEN: '${{ github.token }}' }
+        run: gh issue create --title "子育て制度ナビ：公式ページの更新を確認（$(date +%F)）" --body-file report.md
