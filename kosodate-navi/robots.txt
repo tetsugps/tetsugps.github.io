@@ -1,0 +1,3 @@
+User-agent: *
+Allow: /
+Sitemap: https://tetsugps.github.io/kosodate-navi/sitemap.xml
